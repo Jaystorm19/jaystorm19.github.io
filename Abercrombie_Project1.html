@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Josiah Abercrombie's first Python project presented as a webpage." />
+    <title>Project 1 | Josiah Abercrombie</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="header-content">
+        <h1>Project 1: Day and Night Scene</h1>
+      </div>
+    </header>
+    <main>
+      <section>
+        <p>This project uses Turtle graphics functions, loops, coordinates, fill colors, and conditional statements to draw a tree and shed scene that changes with the time of day.</p>
+        <div class="project-art" role="img" aria-label="Illustration of a tree and shed beneath a yellow sun">
+          <svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="480" fill="#87ceeb" />
+            <circle cx="680" cy="90" r="48" fill="#ffd700" />
+            <rect y="380" width="800" height="100" fill="#7bb661" />
+            <rect x="140" y="180" width="55" height="200" rx="4" fill="#8b5a2b" />
+            <circle cx="167" cy="145" r="90" fill="#2e8b57" />
+            <rect x="390" y="280" width="290" height="100" fill="#ffd84d" />
+            <polygon points="390,280 535,185 680,280" fill="#c94c4c" />
+            <rect x="445" y="320" width="65" height="60" fill="#8b5a2b" />
+            <rect x="565" y="310" width="70" height="55" fill="#add8e6" stroke="#ffffff" stroke-width="5" />
+          </svg>
+        </div>
+        <pre class="project-code"><code>from turtle import *
+#setup
+speed(100)
+pensize(2)
+bgcolor("lightblue")
+x = 2
+
+#Day/Night Cycle
+if 6 &lt; x &lt; 19:
+    bgcolor("lightblue")
+else:
+    bgcolor("darkblue")
+
+# Draw Tree Trunk
+penup ()
+goto(-50,0)
+color ("brown")
+begin_fill()
+tree_height = 150
+for i in range (2):
+    forward (20)
+    left(90)
+    forward(tree_height)
+    left(90)
+end_fill()
+
+# draw Tree Leaves
+penup()
+goto(-90,tree_height)
+color("green")
+begin_fill()
+for _ in range(3):
+    forward(100)
+    left(120)
+end_fill()
+
+#draw shed base
+penup()
+goto(50,0)
+color("yellow")
+begin_fill()
+for _ in range(2):
+    forward(200)
+    left(90)
+    forward(100)
+    left(90)
+end_fill()
+
+#draw shed roof
+penup()
+goto(50,100)
+color("red")
+begin_fill()
+for _ in range(3):
+    forward(200)
+    left(120)
+end_fill()
+
+#draw shed door
+penup()
+goto(90,0)
+color("brown")
+begin_fill()
+for _ in range(2):
+    forward(40)
+    left(90)
+    forward(60)
+    left(90)
+end_fill()
+
+# draw shed window
+penup()
+goto(170,30)
+color("lightblue")
+begin_fill()
+for _ in range(2):
+    forward(30)
+    left(90)
+    forward(30)
+    left(90)
+end_fill()
+
+#draw sun
+if 6 &lt; x &lt; 19:
+    penup()
+    goto(-200,280)
+    color("yellow")
+    begin_fill()
+    for _ in range(36):
+        forward(50)
+        left(170)
+end_fill()
+
+done()</code></pre>
+        <p><a href="Abercrombie_CS110_Project8.html">&larr; Back to My Profile</a></p>
+      </section>
+    </main>
+  </body>
+</html>

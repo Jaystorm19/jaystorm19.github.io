@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Josiah Abercrombie's second Python project presented as a webpage." />
+    <title>Project 2 | Josiah Abercrombie</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="header-content">
+        <h1>Project 2: Turtle Graphics Scene</h1>
+      </div>
+    </header>
+    <main>
+      <section>
+        <p>This project uses custom drawing functions for rectangles, triangles, circles, and turtle movement to assemble a house, trees, flowers, bushes, grass, and sun in a colorful scene.</p>
+        <div class="project-art" role="img" aria-label="Illustration of a colorful house and garden scene">
+          <svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="480" fill="#87ceeb" />
+            <circle cx="650" cy="82" r="42" fill="#ffd700" />
+            <rect y="300" width="800" height="180" fill="#9acd32" />
+            <rect x="410" y="245" width="230" height="150" fill="#ffd84d" />
+            <polygon points="385,245 525,145 665,245" fill="#8b4513" />
+            <rect x="445" y="310" width="45" height="85" fill="#4169e1" />
+            <rect x="535" y="280" width="55" height="55" fill="#add8e6" stroke="#8b4513" stroke-width="7" />
+            <rect x="90" y="220" width="25" height="170" fill="#8b4513" />
+            <circle cx="102" cy="190" r="62" fill="#228b22" />
+            <rect x="220" y="235" width="25" height="155" fill="#8b4513" />
+            <circle cx="232" cy="205" r="55" fill="#228b22" />
+            <g fill="#d02020">
+              <circle cx="300" cy="390" r="10" /><circle cx="350" cy="400" r="10" />
+              <circle cx="400" cy="385" r="10" /><circle cx="700" cy="395" r="10" />
+            </g>
+            <g stroke="#228b22" stroke-width="5">
+              <line x1="300" y1="390" x2="300" y2="430" /><line x1="350" y1="400" x2="350" y2="430" />
+              <line x1="400" y1="385" x2="400" y2="430" /><line x1="700" y1="395" x2="700" y2="430" />
+            </g>
+            <g fill="#006400">
+              <circle cx="60" cy="430" r="38" /><circle cx="105" cy="430" r="38" /><circle cx="150" cy="430" r="38" />
+              <circle cx="195" cy="430" r="38" /><circle cx="240" cy="430" r="38" /><circle cx="285" cy="430" r="38" />
+            </g>
+          </svg>
+        </div>
+        <pre class="project-code"><code>'''
+Josiah Abercrombie
+I have created a scene of a house, trees, flowers, bushes, and a sun. The draw_rectangle, draw_circle, and draw_triangle functions are used to create the shapes in the scene.
+'''
+
+import turtle
+import math
+
+def setup_turtle():
+    t = turtle.Turtle()
+    t.speed(0)
+    screen = turtle.Screen()
+    screen.title("Turtle Graphics Assignment")
+    return t, screen
+
+def draw_rectangle(t, width, height, fill_color=None):
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    for _ in range(2):
+        t.forward(width)
+        t.right(90)
+        t.forward(height)
+        t.right(90)
+    if fill_color:
+        t.end_fill()
+
+def draw_triangle(t, size, fill_color=None):
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    for _ in range(3):
+        t.forward(size)
+        t.left(120)
+    if fill_color:
+        t.end_fill()
+
+def draw_circle(t, radius, fill_color=None):
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    t.circle(radius)
+    if fill_color:
+        t.end_fill()
+
+def jump_to(t, x, y):
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+
+def draw_grass(t, x):
+    Ground_level = -100
+    jump_to(t, -400, Ground_level)
+    draw_rectangle(t, 800, 400, "yellowgreen")
+
+def draw_tree(t, x, size=50):
+    Ground_level = -100
+    trunk_width = 20
+    tree_height = 100
+    jump_to(t, x, tree_height + Ground_level)
+    draw_circle(t, size, "green")
+    draw_rectangle(t, trunk_width, tree_height, "sienna")
+
+def draw_house(t, x, size=200):
+    Ground_level = -100
+    House_base = 200
+    House_height = 100
+    jump_to(t, x, House_height + Ground_level)
+    draw_triangle(t, size, "brown")
+    draw_rectangle(t, House_base, House_height, "yellow")
+    Door_height = 60
+    Window_height_off_ground = Door_height
+    jump_to(t, x + 20, Door_height + Ground_level)
+    draw_rectangle(t, 30, Door_height, "blue")
+    jump_to(t, x + 80, Window_height_off_ground + Ground_level)
+    draw_rectangle(t, 30, 30, "lightblue")
+    jump_to(t, x + 140, Window_height_off_ground + Ground_level)
+    draw_rectangle(t, 30, 30, "lightblue")
+
+def draw_flower(t, x, size=5, color="red"):
+    Ground_level = -100
+    Trunk_width = 2
+    Flower_height = 10
+    jump_to(t, x, Flower_height + Ground_level)
+    draw_circle(t, size, color)
+    draw_rectangle(t, Trunk_width, 10, "green")
+
+def draw_forest_bushes(t, x, size=30, color="darkgreen"):
+    Ground_level = -100
+    for i in range(10):
+        jump_to(t, x + i * 30, Ground_level - 10)
+        draw_circle(t, size, color)
+
+def draw_sun(t, x, size=50, color="yellow"):
+    Ground_level = -100
+    jump_to(t, x, 300 + Ground_level)
+    draw_circle(t, size, color)
+
+def draw_scene(t):
+    screen = t.getscreen()
+    screen.bgcolor("skyblue")
+    draw_grass(t, -800)
+    draw_tree(t, -300)
+    draw_tree(t, -250, size=70)
+    draw_tree(t, -200)
+    draw_tree(t, -150, size=70)
+    draw_tree(t, -100)
+    draw_house(t, 120)
+    draw_flower(t, 80)
+    draw_flower(t, 60)
+    draw_flower(t, 40)
+    draw_flower(t, 20)
+    draw_flower(t, 0)
+    draw_forest_bushes(t, -350)
+    draw_sun(t, 300)
+
+def main():
+    t, screen = setup_turtle()
+    draw_scene(t)
+    screen.mainloop()
+
+if __name__ == "__main__":
+    main()</code></pre>
+        <p><a href="Abercrombie_CS110_Project8.html">&larr; Back to My Profile</a></p>
+      </section>
+    </main>
+  </body>
+</html>
